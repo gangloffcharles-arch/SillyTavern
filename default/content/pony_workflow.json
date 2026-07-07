@@ -1,0 +1,364 @@
+{
+  "1": {
+    "inputs": {
+      "ckpt_name": "PONY - Realism_By_Stable_Yogi\\realismByStableYogi_ponyV3VAE.safetensors"
+    },
+    "class_type": "CheckpointLoaderSimple",
+    "_meta": {
+      "title": "Charger Point de Contrôle"
+    }
+  },
+  "2": {
+    "inputs": {
+      "stop_at_clip_layer": -2,
+      "clip": [
+        "16",
+        1
+      ]
+    },
+    "class_type": "CLIPSetLastLayer",
+    "_meta": {
+      "title": "CLIP Définir Dernière Couche"
+    }
+  },
+  "5": {
+    "inputs": {
+      "seed": 847348642641078,
+      "steps": 19,
+      "cfg": 4,
+      "sampler_name": "dpmpp_sde_gpu",
+      "scheduler": "karras",
+      "denoise": 1,
+      "model": [
+        "16",
+        0
+      ],
+      "positive": [
+        "13",
+        0
+      ],
+      "negative": [
+        "14",
+        0
+      ],
+      "latent_image": [
+        "6",
+        0
+      ]
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "KSampler"
+    }
+  },
+  "6": {
+    "inputs": {
+      "width": 1200,
+      "height": 1400,
+      "batch_size": 1
+    },
+    "class_type": "EmptyLatentImage",
+    "_meta": {
+      "title": "Image Latente Vide"
+    }
+  },
+  "7": {
+    "inputs": {
+      "samples": [
+        "5",
+        0
+      ],
+      "vae": [
+        "8",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode"
+    }
+  },
+  "8": {
+    "inputs": {
+      "vae_name": "PONY__StandardVAE_v1.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Charger VAE"
+    }
+  },
+  "9": {
+    "inputs": {
+      "filename_prefix": "ComfyUI",
+      "images": [
+        "7",
+        0
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Enregistrer Image"
+    }
+  },
+  "10": {
+    "inputs": {
+      "lora_name": "ExpressiveH (Hentai LoRa Style)\\Expressive_H.safetensors",
+      "strength_model": 0.65,
+      "strength_clip": 1,
+      "model": [
+        "1",
+        0
+      ],
+      "clip": [
+        "1",
+        1
+      ]
+    },
+    "class_type": "LoraLoader",
+    "_meta": {
+      "title": "Charger LoRA"
+    }
+  },
+  "11": {
+    "inputs": {
+      "lora_name": "Envy Pony Pretty Eyes 01 xl.safetensors",
+      "strength_model": 0.25,
+      "strength_clip": 1,
+      "model": [
+        "10",
+        0
+      ],
+      "clip": [
+        "10",
+        1
+      ]
+    },
+    "class_type": "LoraLoader",
+    "_meta": {
+      "title": "Charger LoRA"
+    }
+  },
+  "12": {
+    "inputs": {
+      "lora_name": "Eye catching xl.safetensors",
+      "strength_model": 0.25,
+      "strength_clip": 1,
+      "model": [
+        "11",
+        0
+      ],
+      "clip": [
+        "11",
+        1
+      ]
+    },
+    "class_type": "LoraLoader",
+    "_meta": {
+      "title": "Charger LoRA"
+    }
+  },
+  "13": {
+    "inputs": {
+      "UNKNOWN": "embedding:Stable_Yogis_PDXL_Positives, score_9, score_8_up, score_7_up, 1girl, 18 years old, Illania_(SilusCrow), school girl, (school uniform), (short skirt), (perky breasts), (freckles:0.5), ((rectangle glasses:1)), photorealistic, Illania, (light brown hair), long hair, (blue eyes), pale skin, caucasian, perfect cute face, looking at viewer, realistic photo, photorealistic, tall girl, cute, (body freckles, freckles all over), hyperdetailed, hyperrealistic, (high quality:2), daytime, cinematic lighting, feminine, flirty smile, ponytail, side ponytail, low side ponytail, loose ponytail, seductive face, long bangs, detailed skin face and eyes, natural face, bright blue eyes, wide hips, thick thighs, pov, personal, intimate, teasing, horny expression, selfie, (laying on side:1)",
+      "UNKNOWN_1": "A1111",
+      "UNKNOWN_2": true,
+      "UNKNOWN_3": true,
+      "UNKNOWN_4": false,
+      "UNKNOWN_5": false,
+      "UNKNOWN_6": 6,
+      "UNKNOWN_7": 1024,
+      "UNKNOWN_8": 1024,
+      "UNKNOWN_9": 0,
+      "UNKNOWN_10": 0,
+      "UNKNOWN_11": 1024,
+      "UNKNOWN_12": 1024,
+      "UNKNOWN_13": "",
+      "UNKNOWN_14": "",
+      "UNKNOWN_15": 1,
+      "clip": [
+        "2",
+        0
+      ]
+    },
+    "_meta": {}
+  },
+  "14": {
+    "inputs": {
+      "UNKNOWN": "embedding:Stable_Yogis_PDXL_Negatives-neg, score_6, score_5, score_4, pony, furry, monochrome, curvy, fat, pubic hair, watermark, whitespace, brown hair, watermark, signature, artist name, embedding:easynegative, ugly, old, plain background, monochrome, (disfigured), stumpy, irregular, ugly face, mutated hands, low res, blurry face, pumped body, bad anatomy, bad eyes, dot eyes, monochrome, unfinished, sketch, greyscale,  crowd, disembodied,  (weird anatomy), bad anatomy, conjoined, mutated, mixed bodied, fused bodies, disembodied, artifacts, jpeg artifacts, empty panel, (deformed), (unfinished), (lots of white-space filling image), teeth",
+      "UNKNOWN_1": "A1111",
+      "UNKNOWN_2": true,
+      "UNKNOWN_3": true,
+      "UNKNOWN_4": false,
+      "UNKNOWN_5": false,
+      "UNKNOWN_6": 6,
+      "UNKNOWN_7": 1024,
+      "UNKNOWN_8": 1024,
+      "UNKNOWN_9": 0,
+      "UNKNOWN_10": 0,
+      "UNKNOWN_11": 1024,
+      "UNKNOWN_12": 1024,
+      "UNKNOWN_13": "",
+      "UNKNOWN_14": "",
+      "UNKNOWN_15": 1,
+      "clip": [
+        "2",
+        0
+      ]
+    },
+    "_meta": {}
+  },
+  "15": {
+    "inputs": {
+      "lora_name": "Person Enhancer FLUX style for SDXL.safetensors",
+      "strength_model": 0.65,
+      "strength_clip": 1,
+      "model": [
+        "12",
+        0
+      ],
+      "clip": [
+        "12",
+        1
+      ]
+    },
+    "class_type": "LoraLoader",
+    "_meta": {
+      "title": "Charger LoRA"
+    }
+  },
+  "16": {
+    "inputs": {
+      "lora_name": "Midjourney mimic_v2.0 xl.safetensors",
+      "strength_model": 0.65,
+      "strength_clip": 1,
+      "model": [
+        "15",
+        0
+      ],
+      "clip": [
+        "15",
+        1
+      ]
+    },
+    "class_type": "LoraLoader",
+    "_meta": {
+      "title": "Charger LoRA"
+    }
+  },
+  "17": {
+    "inputs": {
+      "model_name": "4xUltrasharp_4xUltrasharpV10.pt"
+    },
+    "class_type": "UpscaleModelLoader",
+    "_meta": {
+      "title": "Charger le modèle de mise à l'échelle"
+    }
+  },
+  "18": {
+    "inputs": {
+      "upscale_model": [
+        "17",
+        0
+      ],
+      "image": [
+        "7",
+        0
+      ]
+    },
+    "class_type": "ImageUpscaleWithModel",
+    "_meta": {
+      "title": "Agrandir l'Image (à l'aide du Modèle)"
+    }
+  },
+  "19": {
+    "inputs": {
+      "upscale_method": "nearest-exact",
+      "width": 1200,
+      "height": 1400,
+      "crop": "disabled",
+      "image": [
+        "18",
+        0
+      ]
+    },
+    "class_type": "ImageScale",
+    "_meta": {
+      "title": "Agrandir l'image"
+    }
+  },
+  "20": {
+    "inputs": {
+      "pixels": [
+        "19",
+        0
+      ],
+      "vae": [
+        "8",
+        0
+      ]
+    },
+    "class_type": "VAEEncode",
+    "_meta": {
+      "title": "VAE Encode"
+    }
+  },
+  "21": {
+    "inputs": {
+      "samples": [
+        "22",
+        0
+      ],
+      "vae": [
+        "8",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode"
+    }
+  },
+  "22": {
+    "inputs": {
+      "seed": 847348642641078,
+      "steps": 35,
+      "cfg": 7,
+      "sampler_name": "euler_ancestral",
+      "scheduler": "normal",
+      "denoise": 0.75,
+      "model": [
+        "16",
+        0
+      ],
+      "positive": [
+        "13",
+        0
+      ],
+      "negative": [
+        "14",
+        0
+      ],
+      "latent_image": [
+        "20",
+        0
+      ]
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "KSampler"
+    }
+  },
+  "24": {
+    "inputs": {
+      "filename_prefix": "ComfyUI",
+      "images": [
+        "21",
+        0
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Enregistrer Image"
+    }
+  }
+}
